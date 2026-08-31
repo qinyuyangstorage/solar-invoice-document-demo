@@ -1,4 +1,3 @@
-warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
 {
   "invoice_id": "DEMO-2026-0001",
   "station_name": "Example Rooftop Solar Site",

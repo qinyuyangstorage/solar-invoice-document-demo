@@ -1,4 +1,6 @@
+import json
 from decimal import Decimal
+from pathlib import Path
 
 from fastapi.testclient import TestClient
 
@@ -35,3 +37,29 @@ def test_image_only_pdf_uses_ocr(tmp_path) -> None:
     record = extract_invoice(pdf)
     assert record.invoice_id == "DEMO-2026-0001"
     assert record.amount_due == Decimal("1479.81")
+
+
+def test_api_rejects_corrupt_pdf() -> None:
+    response = TestClient(app).post(
+        "/extract",
+        files={"file": ("broken.pdf", b"not a pdf", "application/pdf")},
+    )
+
+    assert response.status_code == 422
+
+
+def test_api_sanitizes_uploaded_filename(tmp_path) -> None:
+    pdf = create_synthetic_invoice(tmp_path / "api.pdf")
+    with pdf.open("rb") as stream:
+        response = TestClient(app).post(
+            "/extract",
+            files={"file": ("../private/customer.pdf", stream, "application/pdf")},
+        )
+
+    assert response.status_code == 200
+    assert response.json()["source_file"] == "customer.pdf"
+
+
+def test_committed_json_example_is_valid() -> None:
+    payload = json.loads(Path("examples/extracted_record.json").read_text(encoding="utf-8"))
+    assert payload["invoice_id"] == "DEMO-2026-0001"
