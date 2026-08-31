@@ -11,15 +11,14 @@ from PIL import Image
 
 from solar_invoice.models import InvoiceRecord
 
-
 PATTERNS = {
-    "invoice_id": re.compile(r"Invoice ID:\s*([A-Z0-9-]+)", re.I),
+    "invoice_id": re.compile(r"Invoice ID:\s*([A-Z0-9-]+)", re.IGNORECASE),
     "station_name": re.compile(r"Station:\s*(.+)"),
-    "account_number": re.compile(r"Account Number:\s*([A-Z0-9-]+)", re.I),
-    "billing_period": re.compile(r"Billing Period:\s*(\d{4}-\d{2}-\d{2})\s+to\s+(\d{4}-\d{2}-\d{2})", re.I),
-    "energy_kwh": re.compile(r"Energy Generated \(kWh\):\s*([0-9,.]+)", re.I),
-    "unit_rate": re.compile(r"Unit Rate \(SGD/kWh\):\s*([0-9.]+)", re.I),
-    "amount_due": re.compile(r"Amount Due \(SGD\):\s*([0-9,.]+)", re.I),
+    "account_number": re.compile(r"Account Number:\s*([A-Z0-9-]+)", re.IGNORECASE),
+    "billing_period": re.compile(r"Billing Period:\s*(\d{4}-\d{2}-\d{2})\s+to\s+(\d{4}-\d{2}-\d{2})", re.IGNORECASE),
+    "energy_kwh": re.compile(r"Energy Generated \(kWh\):\s*([0-9,.]+)", re.IGNORECASE),
+    "unit_rate": re.compile(r"Unit Rate \(SGD/kWh\):\s*([0-9.]+)", re.IGNORECASE),
+    "amount_due": re.compile(r"Amount Due \(SGD\):\s*([0-9,.]+)", re.IGNORECASE),
 }
 
 

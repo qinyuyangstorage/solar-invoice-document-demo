@@ -55,3 +55,8 @@ The committed benchmark reports local parsing latency for a one-page synthetic t
 - Production use would still require a representative, authorized evaluation set and OCR error analysis.
 - The synthetic schema is generic and does not reproduce an employer document format.
 - This repository is suitable for demonstrating document parsing, validation, API design, testing, and privacy-aware engineering—not production accuracy claims.
+- The API accepts PDF uploads up to 10 MB, strips path components from returned filenames, and reports malformed PDFs as validation errors. It is still a demo and does not include production authentication, rate limiting, malware scanning, or persistent storage.
+
+## License
+
+MIT. The clean-room code and synthetic examples are released under `LICENSE`; no employer source code or documents are included.
